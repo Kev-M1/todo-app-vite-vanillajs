@@ -1,0 +1,41 @@
+<section class="todoapp">
+  <h1>Tasks</h1>
+  <header class="header">
+    <input id="new-todo-input" class="new-todo" placeholder="¿Qué necesita ser hecho?" autofocus>
+  </header>
+
+  <section class="main">
+    <input id="toggle-all" class="toggle-all" type="checkbox">
+    <label for="toggle-all">Mark all as complete</label>
+    <ul class="todo-list">
+      <!-- Las tareas se añadirán aquí dinámicamente -->
+      <!-- Estrucura de los li
+
+         <li class="completed" data-id="abc">
+                <div class="view">
+                    <input class="toggle" type="checkbox" checked>
+                    <label>Probar JavaScript</label>
+                    <button class="destroy"></button>
+                </div>
+                <input class="edit" value="Create a TodoMVC template">
+            </li> -->
+
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <span class="todo-count"><strong id="pending-count">0</strong> pendiente(s)</span>
+    <ul class="filters">
+      <li>
+        <a class="selected filtro all-li-filter" href="#/">Todos</a>
+      </li>
+      <li>
+        <a class="filtro pending-li-filter" href="#/active">Pendientes</a>
+      </li>
+      <li>
+        <a class="filtro completed-li-filter" href="#/completed">Completados</a>
+      </li>
+    </ul>
+    <button class="clear-completed">Borrar completados</button>
+  </footer>
+</section>
