@@ -1,13 +1,11 @@
 import { Todo } from "../models/todos-models";
 
 
-
 const FILTERS_ENUM = {
   ALL: 'all',
   PENDING: 'pending',
   COMPLETED: 'completed',
 }
-
 
 const state = {
   todos: [
@@ -18,14 +16,19 @@ const state = {
   filter: FILTERS_ENUM.ALL,
 }
 
-
-
 //Store Methods
 const initStore = () => {
   console.log('Store initialized');
   console.log(state.todos);
 
 };
+
+const loadStore = () => { //method for working with localStorage
+
+}
+
+
+
 
 
 //CRUD
@@ -68,7 +71,6 @@ const deleteTodo = (todoId) => {
 const deleteAllCompletedTodos = () => {
   state.todos = state.todos.filter((todo) => todo.done === false);
 };
-
 
 //FILTERS METHODS
 const getCurrentFilter = () => {
