@@ -1,8 +1,9 @@
 import { createHTMLLiTodo } from "./create-todo-li";
 
 export const renderTodos = (todos = [], todosContainerId) => {
+  const todosContainer = document.querySelector(todosContainerId);
+  todosContainer.innerHTML = '';
   todos.forEach((todo) => {
-    const todosContainer = document.querySelector(todosContainerId);
     todosContainer.append(createHTMLLiTodo(todo));
   })
 };

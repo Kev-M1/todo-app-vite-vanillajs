@@ -118,14 +118,13 @@ button {
   height: 34px;
   font-size: 0;
   position: absolute;
-  top: -58px;
-  left: -13px;
-  transform: rotate(90deg);
+  top: -55px;
+  left: -15px;
   cursor: pointer;
 }
 
 .toggle-all + label:before {
-  content: "❯";
+  content: "✔️";
   font-size: 22px;
   color: #d9d9d9;
   padding: 10px 27px 10px 27px;
@@ -289,7 +288,7 @@ button {
   font-size: 16px;
 }
 
-.filters {
+.filters-btns {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -297,11 +296,11 @@ button {
   gap: 5px;
 }
 
-.filters li {
+.filters-btns li {
   display: inline;
 }
 
-.filters li a {
+.filters-btns li a {
   color: #777;
   padding: 6px 12px;
   text-decoration: none;
@@ -311,12 +310,13 @@ button {
   font-weight: 400;
 }
 
-.filters li a:hover {
+.filters-btns li a:hover {
   border-color: rgba(102, 126, 234, 0.3);
   color: #667eea;
+  cursor: pointer;
 }
 
-.filters li a.selected {
+.filters-btns li a.selected {
   border-color: #667eea;
   background: rgba(102, 126, 234, 0.1);
   color: #667eea;
@@ -363,7 +363,7 @@ button {
     padding: 12px 15px;
   }
 
-  .filters {
+  .filters-btns {
     order: 2;
     margin-top: 10px;
   }
