@@ -86,6 +86,7 @@ const setNewFilter = (newFilter = FILTERS_ENUM.ALL) => {
 
 
 export default {
+  FILTERS_ENUM,
   initStore,
   getTodos,
   addNewTodo,
