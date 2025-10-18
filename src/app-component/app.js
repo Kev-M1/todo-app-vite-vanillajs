@@ -1,6 +1,6 @@
 import generalView from "./general-view.html?raw";  //La sintaxis ?raw es proporcionada por vite, me sirve para importar todo un archivo como un un string
 import todosStore from "../todos/store/todos-store";
-import { renderTodos, renderSelectedBtn } from "../todos/use-cases/index";
+import { renderTodos, renderSelectedBtn, counterPendings } from "../todos/use-cases/index";
 
 const HTML_IDs = {
   TODOS_CONTAINER_IDs: '.todo-list',
@@ -12,12 +12,15 @@ const HTML_IDs = {
   PENDING_TODOS_FILTER: '.pending-li-filter',
   COMPLETED_TODOS_FILTER: '.completed-li-filter',
   FILTER_BTNs: '.filter',
+  TOGGLE_ALL_TODOS: '.toggle-all',
+  PENDING_COUNT: '#pending-count',
 }
 
 
 const displayTodos = () => {
   const todos = todosStore.getTodos(todosStore.getCurrentFilter());
   renderTodos(todos, HTML_IDs.TODOS_CONTAINER_IDs); //Micro-renderización de los todos (array todos)
+  counterPendings(todos, HTML_IDs.PENDING_COUNT);
 };
 
 
@@ -89,6 +92,10 @@ export const App = (elementId) => {
       displayTodos();
     }
 
+    if (event.target.matches(HTML_IDs.TOGGLE_ALL_TODOS)) {
+      todosStore.toggleAllTodos();
+      displayTodos();
+    }
 
 
 

@@ -62,6 +62,16 @@ const toggleTodo = (todoId) => {
   })
 };
 
+const toggleAllTodos = () => {
+  state.todos = state.todos.map((todo) => {
+    if (todo.done === false) {
+      todo.done = true;
+    }
+    return todo;
+  })
+};
+
+
 //Delete (one element)
 const deleteTodo = (todoId) => {
   state.todos = state.todos.filter((todo) => todo.id !== todoId);
@@ -95,4 +105,5 @@ export default {
   deleteAllCompletedTodos,
   getCurrentFilter,
   setNewFilter,
+  toggleAllTodos,
 }
