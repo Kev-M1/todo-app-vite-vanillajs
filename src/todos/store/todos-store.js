@@ -9,9 +9,6 @@ const FILTERS_ENUM = {
 
 const state = {
   todos: [
-    new Todo('Tarea1'),
-    new Todo('Tarea2'),
-    new Todo('Tarea3'),
   ],
   filter: FILTERS_ENUM.ALL,
 }
@@ -19,16 +16,21 @@ const state = {
 //Store Methods
 const initStore = () => {
   console.log('Store initialized');
-  console.log(state.todos);
+  loadLocalStorage();
+};
+
+const loadLocalStorage = () => {
+  if (!localStorage.getItem('todos')) return;
+
+  const todos = localStorage.getItem('todos');
+  state.todos = JSON.parse(todos); //La data del local storga se convierte de JSON  a objeto js
 
 };
 
-const loadStore = () => { //method for working with localStorage
-
+const saveDataToLocalStorage = () => {
+  const todos = JSON.stringify(state.todos);
+  localStorage.setItem('todos', todos);
 }
-
-
-
 
 
 //CRUD
@@ -48,8 +50,12 @@ const getTodos = (filter = FILTERS_ENUM.ALL) => {
 
 //Create
 const addNewTodo = (newTodoDescription) => {
+  if (!newTodoDescription) {
+    throw new Error("Descripción obligatoria");
+  }
   const newTodo = new Todo(newTodoDescription);
   state.todos.push(newTodo);
+  saveDataToLocalStorage();
 };
 
 //Update (Only one property)
@@ -60,6 +66,7 @@ const toggleTodo = (todoId) => {
     }
     return todo
   })
+  saveDataToLocalStorage();
 };
 
 const toggleAllTodos = () => {
@@ -69,17 +76,20 @@ const toggleAllTodos = () => {
     }
     return todo;
   })
+  saveDataToLocalStorage();
 };
 
 
 //Delete (one element)
 const deleteTodo = (todoId) => {
   state.todos = state.todos.filter((todo) => todo.id !== todoId);
+  saveDataToLocalStorage();
 };
 
 //Delete (all completed todos)
 const deleteAllCompletedTodos = () => {
   state.todos = state.todos.filter((todo) => todo.done === false);
+  saveDataToLocalStorage();
 };
 
 //FILTERS METHODS
@@ -90,8 +100,6 @@ const getCurrentFilter = () => {
 const setNewFilter = (newFilter = FILTERS_ENUM.ALL) => {
   state.filter = newFilter;
 };
-
-
 
 
 

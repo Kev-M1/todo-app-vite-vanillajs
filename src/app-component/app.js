@@ -34,8 +34,6 @@ export const App = (elementId) => {
   })();
 
 
-
-
   //Implementación de la UI (Estaria mejor hecho si lo hicieramos en un componente aparte pero es implica trabajar con delegación de eventos yd emas cosas, de momento lo haremos de esta forma)
   //HTML REFERENCES
 
@@ -46,6 +44,7 @@ export const App = (elementId) => {
     if (event.target.matches(HTML_IDs.NEW_TODOS) && event.key === 'Enter') {
       const newTodoDescription = event.target.value.trim();
       todosStore.addNewTodo(newTodoDescription);
+      event.target.value = ``;
       displayTodos();
     }
   })
